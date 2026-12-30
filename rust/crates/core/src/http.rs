@@ -260,6 +260,11 @@ impl Api {
         }
     }
 
+    /// Configured server for binding local data to the same API as requests.
+    pub fn origin(&self) -> &str {
+        &self.origin
+    }
+
     pub fn http(&self) -> &Http {
         &self.http
     }

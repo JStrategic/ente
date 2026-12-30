@@ -46,6 +46,7 @@ members = [
     "crates/location",
     "crates/lock",
     "crates/locker",
+    "crates/luma-auth",
     "crates/ml",
     "crates/paste",
     "crates/photobook",

@@ -149,6 +149,11 @@ impl Code {
         Ok((value, valid_until))
     }
 
+    /// Display preferences without the raw URI, secret or private notes.
+    pub fn display_preferences(&self) -> (bool, &[String]) {
+        (self.pinned, &self.tags)
+    }
+
     fn entry(mut self, id: &str) -> Result<Entry> {
         self.tags.retain(|tag| !tag.is_empty());
         self.tags.sort();
@@ -171,7 +176,8 @@ impl Code {
         }
     }
 
-    fn generator(&self) -> Result<Generator> {
+    /// Effective generator settings. This does not decode or expose the secret.
+    pub fn generator(&self) -> Result<Generator> {
         match self.kind {
             Kind::Hotp => Err(Error::UnsupportedHotp),
             Kind::Steam => Ok(Generator::Steam),
