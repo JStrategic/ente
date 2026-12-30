@@ -24,6 +24,7 @@ struct UniffiCrate<'a> {
 enum NativeTarget {
     All,
     Accounts,
+    Luma,
     Space,
     Ensu,
     Cast,
@@ -51,6 +52,7 @@ fn run() -> Result<(), DynError> {
             let target = match args.next().as_deref() {
                 None => NativeTarget::All,
                 Some("accounts") => NativeTarget::Accounts,
+                Some("luma") => NativeTarget::Luma,
                 Some("space") => NativeTarget::Space,
                 Some("ensu") => NativeTarget::Ensu,
                 Some("cast") => NativeTarget::Cast,
@@ -85,7 +87,8 @@ fn run() -> Result<(), DynError> {
 }
 
 fn usage_error() -> DynError {
-    "usage: cargo codegen <native [accounts|space|ensu|cast]|frb [auth|photos|locker]|napi>".into()
+    "usage: cargo codegen <native [accounts|luma|space|ensu|cast]|frb [auth|photos|locker]|napi>"
+        .into()
 }
 
 fn generate_native(target: NativeTarget) -> Result<(), DynError> {
@@ -115,6 +118,14 @@ fn generate_native(target: NativeTarget) -> Result<(), DynError> {
             "android/packages/accounts-runtime/generated",
             "io/ente/accounts/bindings/accounts.kt",
         )?;
+    }
+
+    if matches!(target, NativeTarget::All | NativeTarget::Luma) {
+        let luma = UniffiCrate {
+            crate_name: "luma",
+            crate_dir: rust_root.join("bindings/uniffi/luma"),
+        };
+        generate_swift(&luma, "apple/apps/luma/App/Generated")?;
     }
 
     if matches!(target, NativeTarget::All | NativeTarget::Space) {

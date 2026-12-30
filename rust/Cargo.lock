@@ -5905,6 +5905,30 @@ dependencies = [
 ]
 
 [[package]]
+name = "luma-native"
+version = "0.0.0"
+dependencies = [
+ "ente-auth",
+ "ente-core",
+ "luma-auth",
+ "security-framework 3.7.0",
+ "security-framework-sys",
+ "thiserror 2.0.21",
+ "uuid",
+]
+
+[[package]]
+name = "luma-uniffi"
+version = "0.0.0"
+dependencies = [
+ "luma-auth",
+ "luma-native",
+ "thiserror 2.0.21",
+ "uniffi",
+ "uuid",
+]
+
+[[package]]
 name = "markup5ever"
 version = "0.40.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"

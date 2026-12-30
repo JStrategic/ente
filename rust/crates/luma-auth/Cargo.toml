@@ -6,6 +6,7 @@ description = "Read-only, offline Ente Auth replica for Luma"
 
 [features]
 museum = []
+synthetic = []
 
 [dependencies]
 ente-auth.workspace = true

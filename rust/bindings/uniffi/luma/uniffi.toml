@@ -1,0 +1,3 @@
+[bindings.swift]
+link_frameworks = ["Foundation"]
+ffi_module_name = "lumaFFI"

@@ -12,6 +12,8 @@ use std::sync::{Mutex, MutexGuard};
 use ente_core::{Session, http};
 use uuid::Uuid;
 
+#[cfg(feature = "synthetic")]
+pub use replica::synthetic_replica;
 pub use replica::{Account, Cache, Invalidation, Replica, Storage};
 use view::View;
 pub use view::{DisplayCode, Item, ItemKind};

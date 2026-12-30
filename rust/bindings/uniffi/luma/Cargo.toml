@@ -1,0 +1,18 @@
+[package]
+name = "luma-uniffi"
+edition.workspace = true
+publish = false
+
+[lib]
+name = "luma"
+crate-type = ["staticlib", "cdylib"]
+
+[dependencies]
+luma-auth.workspace = true
+luma-native.workspace = true
+thiserror.workspace = true
+uniffi.workspace = true
+uuid.workspace = true
+
+[lints]
+workspace = true

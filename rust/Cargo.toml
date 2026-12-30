@@ -3,6 +3,7 @@ resolver = "2"
 members = [
     "apps/cli",
     "apps/ensu/src-tauri",
+    "apps/luma",
     "apps/space",
     "bindings/frb/auth",
     "bindings/frb/lib",
@@ -16,6 +17,7 @@ members = [
     "bindings/uniffi/cast",
     "bindings/uniffi/ensu",
     "bindings/uniffi/log",
+    "bindings/uniffi/luma",
     "bindings/uniffi/notifications",
     "bindings/uniffi/space",
     "bindings/wasm/auth",
@@ -117,6 +119,8 @@ js-sys = "0.3.102"
 keyring = { version = "3.6.3", default-features = false }
 libc = "0.2.191"
 log = "0.4.34"
+luma-auth = { path = "crates/luma-auth" }
+luma-native = { path = "apps/luma" }
 md-5 = "0.11.0"
 mockito = "1.7.2"
 moxcms = "0.9.1"

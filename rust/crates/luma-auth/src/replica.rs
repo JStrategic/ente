@@ -152,3 +152,52 @@ impl Replica {
         Ok(page.has_more)
     }
 }
+
+/// Local fixture for the native demo. No account, URI, or endpoint input.
+/// These public test vectors cannot protect real accounts.
+#[cfg(feature = "synthetic")]
+pub fn synthetic_replica(master: &ente_core::crypto::Key) -> Result<Replica> {
+    use ente_core::{
+        b64,
+        crypto::{Key, blob, secretbox},
+    };
+
+    let key = Key::generate();
+    let wrapped = secretbox::encrypt(key.as_bytes(), master);
+    let mut rows = BTreeMap::new();
+    for (id, uri) in [
+        (
+            1,
+            r#"otpauth://totp/Google:alex%40example.org?secret=GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ&digits=8&period=60&codeDisplay={"pinned":true,"tags":["Work"]}"#,
+        ),
+        (
+            2,
+            "otpauth://totp/Google:taylor%40example.org?secret=JBSWY3DPEHPK3PXP&algorithm=SHA256",
+        ),
+        (
+            3,
+            "otpauth://steam/Steam:orbit?secret=GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ",
+        ),
+    ] {
+        let encrypted = blob::encrypt_json(&uri, &key).map_err(|_| Error::Storage)?;
+        rows.insert(
+            Uuid::from_u128(id),
+            Row {
+                data: Some(b64::encode(&encrypted.encrypted_data)),
+                header: Some(b64::encode(encrypted.decryption_header.as_bytes())),
+            },
+        );
+    }
+    Ok(Replica {
+        account: Account {
+            server: "http://127.0.0.1:1".into(),
+            user_id: 1,
+        },
+        key: Some(WrappedKey {
+            encrypted_key: b64::encode(&wrapped.encrypted_data),
+            header: b64::encode(wrapped.nonce.as_bytes()),
+        }),
+        cursor: 1,
+        rows,
+    })
+}
